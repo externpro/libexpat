@@ -1,11 +1,6 @@
 cmake_minimum_required(VERSION 4.3)
 project(libexpat)
-string(JOIN "\n" ALIASES
-  "if(NOT TARGET EXPAT::EXPAT)"
-  "  add_library(EXPAT::EXPAT ALIAS ${CMAKE_PROJECT_NAME}::expat)"
-  "endif()"
-  ""
-  )
+xpAlias(EXPAT::EXPAT expat)
 set(targetsFile ${PROJECT_NAME}-targets)
 add_subdirectory(expat)
 if(COMMAND xpExternPackage)
